@@ -1,0 +1,12 @@
+{
+ "name": "ai-tool-picker",
+ "version": "1.0.0",
+ "private": false,
+ "type": "module",
+ "description": "Pick the right AI tool for the job, budget and privacy",
+ "scripts": {
+  "test": "node --test tests/logic.test.mjs",
+  "start": "python3 -m http.server 8000"
+ },
+ "license": "MIT"
+}

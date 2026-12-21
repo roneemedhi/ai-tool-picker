@@ -1,0 +1,33 @@
+# AI Tool Picker
+
+Pick the right AI tool for the job, budget and privacy.
+
+## Live Production App
+https://aitoolpicker.productbyronee.me/
+
+## Who it helps
+Operators, creators and teams. Hundreds of AI tools, every category claims a winner.
+
+## What it does
+- Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
+- Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
+- Contextual concept chips, English/Hindi/Spanish UI switcher, dark/light mode, reduced-motion support, responsive mobile-first layout.
+- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio below.
+
+## Run locally
+Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+
+## Test
+`npm test`
+
+## Competitors and gap
+Alternatives: AI tool directories, review sites. Gap: Decision by job, budget and privacy, with export.
+
+## Success metrics and kill criteria
+Activation: dashboard interaction rate. Retention: repeat visits in 30 days. Willingness-to-pay signal: premium enquiries. Kill or pivot if no repeat use or enquiries after distribution.
+
+## Full Executive Portfolio
+https://productbyronee.me
+
+## Licence
+MIT
