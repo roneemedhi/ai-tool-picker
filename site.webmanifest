@@ -1,0 +1,16 @@
+{
+ "name": "AI Tool Picker",
+ "short_name": "AI Tool Picker",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#F1E9FF",
+ "theme_color": "#F1E9FF",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
