@@ -36,5 +36,5 @@ https://productbyronee.me
 MIT
 
 
-## Design, v1.2.0
-Unique marketplace archetype with a live interactive stage (Comparison shelves), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.
+## Design, v2.0.0
+Bespoke design system: e-commerce marketplace, white shelves, shortlist tray, filter column. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.

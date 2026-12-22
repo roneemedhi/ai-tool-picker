@@ -1,5 +1,5 @@
 
-/* v1.2.0 archetype stage + unique layout */
+/* stage components (functional, shared) */
 .stage{margin:8px 0 4px;scroll-margin-top:120px}
 #dashboard,#atlas,#about{scroll-margin-top:110px}
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
@@ -113,12 +113,36 @@
 .gauge b{position:relative;display:flex;height:100%;align-items:center;justify-content:center}
 @media(max-width:760px){.mission{grid-template-columns:1fr}.lane{grid-template-columns:64px 1fr}.perm-grid{grid-template-columns:minmax(92px,1.4fr) repeat(4,.7fr)}.stage-body{padding:14px}}
 @media(prefers-reduced-motion:reduce){.ticker span,.cursor,.token{animation:none!important}.plane,.gauge i{transition:none!important}}
-/* marketplace layout variant */
-:root{--radius:18px}
-body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.4px,transparent 1.5px);background-size:26px 26px;}
-.card{border-radius:18px}
-@media(max-width:760px){header{border-radius:24px;margin:8px}}
-header{top:12px;margin:12px auto 0;max-width:1180px;border:1px solid var(--line);border-radius:999px}header .wrap{padding:0 22px}
-@media(min-width:901px){#dashboard>*:nth-child(1){grid-column:span 8;order:2}#dashboard>*:nth-child(2){grid-column:span 4;order:1}#dashboard>*:nth-child(3){order:3}.kpis{grid-template-columns:1fr}}
-.bar{height:22px;border-radius:6px}.bar i{background:repeating-linear-gradient(90deg,var(--accent) 0 22px,color-mix(in srgb,var(--accent) 60%,#fff) 22px 26px);border-radius:6px}
-.term{border-radius:var(--radius);min-height:104px;background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--accent) 14%,var(--surface)))}
+
+/* v2.0.0 bespoke design system (anti-slop: silhouette first) */
+body{font-family:var(--v2font)}
+.heroart{animation:none}.score{animation:none}.card,.term{animation:none}
+.btn.primary{background-image:none}.btn.primary:hover{animation:none}
+.stage{scroll-margin-top:96px}#dashboard,#atlas,#about{scroll-margin-top:96px}
+.v2-banner{font-family:var(--v2font)}
+@media(max-width:760px){.hero{padding-top:26px}.stage-body{padding:14px}h1{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v2 design system: ai-tool-picker */
+:root{--bg:#ffffff;--ink:#1c2430;--accent:#e4572e;--accent-ink:#ffffff;--surface:#f7f9fc;--card:#ffffff;--muted:#5f6b7a;--line:#e2e8f0;--v2font:'Helvetica Neue',Arial,system-ui,sans-serif}
+[data-theme=dark]{--bg:#12161d;--ink:#eef2f7;--accent:#ff7a52;--accent-ink:#2a0d03;--surface:#1b222d;--card:#171e28;--muted:#aeb9c6;--line:#2e3947}
+
+body{background:#fff}header{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 24px rgba(20,30,45,.07)}
+.brand{font-size:1.2rem}.brand b{border-radius:10px}main.wrap{max-width:1320px}
+.v2-banner{display:flex;justify-content:space-between;letter-spacing:.2em;font-size:.72rem;font-weight:800;color:var(--muted);padding:18px 0 2px}
+.stage-head h2{font-size:clamp(2rem,4vw,3.2rem)}.stage-body{border:0;background:#f7f9fc;border-radius:20px}
+.shelf-card{background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(20,30,45,.09);min-height:210px}.shelf-badge{border-radius:8px}
+.tray{background:#fff4ee;border-color:var(--accent);border-radius:16px}
+#dashboard .span4{grid-column:span 3;background:#f7f9fc}#dashboard .span8{grid-column:span 9}
+.card{border-radius:18px;box-shadow:0 8px 28px rgba(20,30,45,.06)}
+.hero{grid-template-columns:1.4fr .6fr;padding:34px 0 8px}.heroart{border-radius:20px;min-height:200px}
+.btn{border-radius:12px}.chip{border-radius:10px;background:#f1f5f9}
+.term{border-radius:14px;box-shadow:0 6px 18px rgba(20,30,45,.06)}.termgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+.kpi{border-radius:14px;background:#fff7f2}.bar{height:10px}
+
+/* v2 QA fixes */
+.v2-banner{overflow-wrap:anywhere}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important}.heroart{min-height:220px}}
+@media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
+
+@media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
