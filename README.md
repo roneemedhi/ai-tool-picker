@@ -2,8 +2,8 @@
 
 Pick the right AI tool for the job, budget and privacy.
 
-## Live Production App
-https://aitoolpicker.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://aitoolpicker.productbyronee.me/)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 Operators, creators and teams. Hundreds of AI tools, every category claims a winner.
