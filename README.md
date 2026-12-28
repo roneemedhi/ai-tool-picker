@@ -1,37 +1,51 @@
 # AI Tool Picker
 
-Pick the right AI tool for the job, budget and privacy.
+> Compare AI tools by job, budget, privacy needs and workflow fit before choosing.
 
-🚀 **Live Interactive Demo:** [Launch App](https://aitoolpicker.productbyronee.me/)  
+Hundreds of AI tools claim to win every category. This picker helps operators, creators and teams choose by job, budget and privacy instead of hype.
+
+🚀 **Live Interactive Demo:** [Launch App](https://aitoolpicker.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-## Who it helps
-Operators, creators and teams. Hundreds of AI tools, every category claims a winner.
+![AI Tool Picker live demo home screen](docs/preview-desktop.jpg)
 
-## What it does
-- Dashboard with live inputs, score, KPI cards, chart, detail table, recommendations, saved on-device state and report export.
-- Searchable AI Concept Atlas with 710 AI terms across 12 categories, plain-English definition, why it matters, example, risk and related terms.
-- Contextual concept chips, English/Hindi/Spanish UI switcher, dark/light mode, reduced-motion support, responsive mobile-first layout.
-- Free to use, no sign-up, no payments. Premium help is enquiry-only via the portfolio below.
+## Overview
 
-## Run locally
-Open `index.html` through any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+An interactive dashboard with live inputs, scores, charts and recommendations, plus a searchable AI Concept Atlas of 710 terms across 12 categories. State is saved on-device and reports can be exported.
 
-## Engineering
-Architecture, threat model, SLOs, runbook and an honest concept-by-concept map (implemented vs platform vs not applicable) live in [ENGINEERING.md](ENGINEERING.md). Static site, no backend, no database, no secrets.
+## Who it is for
 
-## Test
-`npm test`
+Operators, creators and teams choosing AI tools for a specific job and budget.
 
-## Competitors and gap
-Alternatives: AI tool directories, review sites. Gap: Decision by job, budget and privacy, with export.
+## Key Capabilities
 
-## Success metrics and kill criteria
-Activation: dashboard interaction rate. Retention: repeat visits in 30 days. Willingness-to-pay signal: premium enquiries. Kill or pivot if no repeat use or enquiries after distribution.
+- Compare AI tools by job, budget, privacy needs and workflow fit.
+- Review scores, KPI cards, charts and a detail table, with recommendations and report export.
+- Search the AI Concept Atlas for plain-English definitions, examples, risks and related terms.
+- Switch the interface between English, Hindi and Spanish, with dark and light modes and reduced-motion support.
+
+## Tech Stack
+
+Static HTML, CSS and JavaScript. No backend, no database and no runtime dependencies in `package.json`.
+
+## Quickstart
+
+```bash
+npm start
+```
+
+Then open http://localhost:8000
+
+Run the tests with:
+
+```bash
+npm test
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
 
 ## Licence
-MIT
 
-
-## Design, v2.0.0
-Bespoke design system: e-commerce marketplace, white shelves, shortlist tray, filter column. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.
+MIT, see [LICENSE](LICENSE).
