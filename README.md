@@ -9,6 +9,8 @@ Hundreds of AI tools claim to win every category. This picker helps operators, c
 
 ![AI Tool Picker live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 An interactive dashboard with live inputs, scores, charts and recommendations, plus a searchable AI Concept Atlas of 710 terms across 12 categories. State is saved on-device and reports can be exported.
