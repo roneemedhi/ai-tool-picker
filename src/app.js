@@ -16,9 +16,11 @@ function render(){
   const tick=t=>{const p=Math.min(1,(t-t0)/450);scoreEl.textContent=Math.round(from+(r.score-from)*p);if(p<1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(tick);else scoreEl.textContent=r.score};
   requestAnimationFrame(tick);$("#verdict").textContent=r.verdict;
   $("#kpis").innerHTML=r.kpis.map(k=>`<div class="kpi"><span class="muted">${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join("");
-  $("#chart").innerHTML=r.series.map(s=>`<div class="bar-row"><span>${esc(s[0])}</span><div class="bar" role="img" aria-label="${esc(s[0])} ${Math.round(clamp(s[1],0,100))} of 100"><i style="width:${clamp(s[1],0,100)}%"></i></div><b>${Math.round(clamp(s[1],0,100))}/100</b></div>`).join("");
+  $("#chart").innerHTML=r.series.map(s=>`<div class="bar-row"><span>${esc(s[0])}</span><div class="bar" role="img" aria-label="${esc(s[0])} ${Math.round(clamp(s[1],0,100))} of 100"><i data-w="${clamp(s[1],0,100)}"></i></div><b>${Math.round(clamp(s[1],0,100))}/100</b></div>`).join("");
+  $$("#chart .bar i").forEach(el=>{el.style.width=el.dataset.w+"%"});
   $("#rows").innerHTML=r.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#recs").innerHTML=r.recs.map(x=>`<li>${esc(x)}</li>`).join("");
+  const cn=$("#clamp-note");if(cn&&(r.notes||[]).length)cn.textContent=r.notes.join(" ");
   safeStore(localStorage,CONFIG.repo,serializeState(state));
   window.__result=r;document.dispatchEvent(new CustomEvent("app:result",{detail:r}));
 }
@@ -26,14 +28,15 @@ function buildFields(){
   $("#fields").innerHTML=CONFIG.fields.map(f=>{
     const v=state[f.k];
     if(f.t==="select")return `<div class="field"><label for="f-${f.k}">${esc(f.l)}</label><select id="f-${f.k}" data-k="${f.k}">${f.o.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
-    if(f.t==="number")return `<div class="field"><label for="f-${f.k}">${esc(f.l)} <span>${esc(v)}${esc(f.u)}</span></label><input type="number" id="f-${f.k}" data-k="${f.k}" min="${f.mn}" max="${f.mx}" step="${f.st}" value="${v}"></div>`;
-    return `<div class="field"><label for="f-${f.k}">${esc(f.l)} <span id="v-${f.k}">${esc(v)}${esc(f.u)}</span></label><input type="range" id="f-${f.k}" data-k="${f.k}" min="${f.mn}" max="${f.mx}" step="${f.st}" value="${v}"></div>`;
+    if(f.t==="number")return `<div class="field"><label for="f-${f.k}">${esc(f.l)} <span>${esc(v)}</span></label><input type="number" id="f-${f.k}" data-k="${f.k}" min="${f.mn}" max="${f.mx}" step="${f.st}" value="${v}"></div>`;
+    return `<div class="field"><label for="f-${f.k}">${esc(f.l)} <span id="v-${f.k}">${esc(v)}</span></label><input type="range" id="f-${f.k}" data-k="${f.k}" min="${f.mn}" max="${f.mx}" step="${f.st}" value="${v}"></div>`;
   }).join("");
   $$("#fields [data-k]").forEach(el=>el.addEventListener("input",()=>{
     const f=CONFIG.fields.find(x=>x.k===el.dataset.k);
     state[el.dataset.k]=validateField(f,el.value);
     el.setAttribute("aria-invalid",String(state[el.dataset.k]!==el.value&&f.t!=="select"));
-    const lab=$("#v-"+el.dataset.k);if(lab)lab.textContent=el.value+f.u;
+    const cn2=$("#clamp-note");if(cn2&&f.t!=="select"&&Number(el.value)!==state[el.dataset.k])cn2.textContent=f.l+" was limited to "+state[el.dataset.k]+" (allowed "+f.mn+" to "+f.mx+" in this planner).";
+    const lab=$("#v-"+el.dataset.k);if(lab)lab.textContent=el.value;
     render();
   }));
 }
@@ -48,12 +51,12 @@ function renderAtlas(){
 }
 function openConcept(term,cat){
   const d=conceptDetail(term,cat,TERMS);
-  $("#concept-body").innerHTML=`<span class="badge">${esc(d.category)}</span><h2 style="margin-top:12px">${esc(d.term)}</h2><p>${esc(d.definition)}</p><p><b>Why it matters.</b> ${esc(d.why)}</p><p>${esc(d.example)}</p><p><b>Risk.</b> ${esc(d.risk)}</p><p class="muted">Related: ${d.related.map(esc).join(", ")}</p>`;
+  $("#concept-body").innerHTML=`<span class="badge">${esc(d.category)}</span><h2 class="mt12">${esc(d.term)}</h2><p>${esc(d.definition)}</p><p><b>Why it matters.</b> ${esc(d.why)}</p><p>${esc(d.example)}</p><p><b>Risk.</b> ${esc(d.risk)}</p><p class="muted">Related: ${d.related.map(esc).join(", ")}</p>`;
   const dlg=$("#concept");if(!dlg.open)dlg.showModal();
 }
 function reportText(){
   const r=window.__result;
-  return `${CONFIG.name} report\n${CONFIG.tag}\nExport ID: ${exportId(state,CONFIG)} (same inputs, same ID)\n\nScore: ${r.score}/100\nVerdict: ${r.verdict}\n\nInputs:\n${CONFIG.fields.map(f=>`- ${f.l}: ${state[f.k]}${f.u}`).join("\n")}\n\nRecommendations:\n${r.recs.map(x=>"- "+x).join("\n")}\n\nContextual AI concepts: ${CONFIG.chips.join(", ")}\nAI Concept Atlas coverage: ${TERMS.length} terms across ${CATEGORIES.length} categories.\nLive: ${CONFIG.live}\nFree tool. Premium help is enquiry-only via https://productbyronee.me\n`;
+  return `${CONFIG.name} report\n${CONFIG.tag}\nExport ID: ${exportId(state,CONFIG)} (same inputs, same ID)\n\nScore: ${r.score}/100\nVerdict: ${r.verdict}\n\nInputs:\n${CONFIG.fields.map(f=>`- ${f.l}: ${state[f.k]}`).join("\n")}\n\nRecommendations:\n${r.recs.map(x=>"- "+x).join("\n")}\n\nContextual AI concepts: ${CONFIG.chips.join(", ")}\nAI Concept Atlas coverage: ${TERMS.length} terms across ${CATEGORIES.length} categories.\nLive: ${CONFIG.live}\nFree tool. Premium help is enquiry-only via https://productbyronee.me\n`;
 }
 function init(){
   buildFields();render();
@@ -78,11 +81,14 @@ function init(){
   $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText());$("#copy").textContent="Copied"}catch(e){$("#copy").textContent="Copy failed"}});
   $("#sample").addEventListener("click",()=>{state={...CONFIG.defaults};buildFields();render()});
   $("#reset").addEventListener("click",()=>{state={...CONFIG.defaults};localStorage.removeItem(CONFIG.repo);buildFields();render()});
+  const syncTheme=()=>{const dark=document.documentElement.dataset.theme==="dark";const b=$("#theme");b.textContent=dark?"Light":"Dark";b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")};
   $("#theme").addEventListener("click",()=>{
     const cur=document.documentElement.dataset.theme==="dark"?"light":"dark";
-    document.documentElement.dataset.theme=cur;localStorage.setItem(CONFIG.repo+"-theme",cur);
+    document.documentElement.dataset.theme=cur;document.documentElement.style.colorScheme=cur;
+    try{localStorage.setItem(CONFIG.repo+":theme",cur);localStorage.setItem(CONFIG.repo+"-theme",cur)}catch(e){}
+    syncTheme();
   });
-  const savedTheme=localStorage.getItem(CONFIG.repo+"-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+  syncTheme();
   $("#lang").addEventListener("change",e=>{
     const d=I18N[e.target.value]||I18N.en;
     $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});

@@ -94,7 +94,7 @@ const R = {
     const words = r.rows.map(x => String(x[0])).join(" · ").split(" ");
     const shown = Math.max(3, Math.round(aux / 100 * words.length));
     return {
-      html: `<div class="bench"><div class="token-stream" aria-label="Token stream">${words.slice(0, shown).map((w, i) => `<span class="token" style="animation-delay:${reduced() ? 0 : i * 60}ms">${esc(w)}</span>`).join("")}<span class="cursor" aria-hidden="true">▌</span></div>
+      html: `<div class="bench"><div class="token-stream" aria-label="Token stream">${words.slice(0, shown).map((w, i) => `<span class="token" data-delay="${reduced() ? 0 : i * 60}">${esc(w)}</span>`).join("")}<span class="cursor" aria-hidden="true">▌</span></div>
         <div class="stage-row">${pick(r, "stage-chip")}</div>${auxSlider("Context window / stream length", null)}${detail(r)}</div>`,
       bind(root) { bindPick(root); bindAux(root, () => render(lastR)); }
     };
@@ -132,10 +132,10 @@ const R = {
     const cells = [];
     r.rows.forEach((row, i) => r.series.forEach((s, j) => {
       const v = clamp(Math.round((s[1] + (i * 13 + j * 7) % 31 - 15)), 0, 100);
-      cells.push(`<button type="button" class="heat${i === sel ? " on" : ""}" data-pick="${i}" style="--v:${v}" aria-label="${esc(row[0])} ${esc(s[0])} ${v}">${v}</button>`);
+      cells.push(`<button type="button" class="heat${i === sel ? " on" : ""}" data-pick="${i}" data-v="${v}" aria-label="${esc(row[0])} ${esc(s[0])} ${v}">${v}</button>`);
     }));
     return {
-      html: `<div class="heatmap" style="--cols:${cols}">${cells.join("")}</div>
+      html: `<div class="heatmap" data-cols="${cols}">${cells.join("")}</div>
         <div class="stage-row">${r.series.map(s => `<span class="stage-tag">${esc(s[0])}</span>`).join("")}</div>${detail(r)}`,
       bind: bindPick
     };
@@ -250,6 +250,9 @@ function render(r) {
   sel = clamp(sel, 0, Math.max(0, r.rows.length - 1));
   const out = fn(r);
   host.innerHTML = out.html;
+  host.querySelectorAll("[data-v]").forEach(el=>el.style.setProperty("--v",el.dataset.v));
+  host.querySelectorAll("[data-cols]").forEach(el=>el.style.setProperty("--cols",el.dataset.cols));
+  host.querySelectorAll("[data-delay]").forEach(el=>{el.style.animationDelay=el.dataset.delay+"ms"});
   if (out.bind) out.bind(host);
   host.querySelectorAll("[data-pick]").forEach(el => {
     if (el.tagName !== "BUTTON") el.addEventListener("keydown", e => {
