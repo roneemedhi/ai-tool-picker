@@ -146,3 +146,41 @@ body{background:#fff}header{background:#fff;border-bottom:1px solid var(--line);
 @media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
 
 @media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}
+
+/* Batch 8 UI/UX audit, 31 Dec 2026: AA light/dark, flat stage, no 3D. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c2430;--accent:#b63a14;--accent-ink:#ffffff;--surface:#f1f5f9;--card:#ffffff;--muted:#475569;--line:#64748b;--ok:#0a6b3a;--warn:#7a4d00;--err:#b42318}
+[data-theme="dark"]{color-scheme:dark;--bg:#12161d;--ink:#eef2f7;--accent:#ff7a52;--accent-ink:#2a0d03;--surface:#1b222d;--card:#171e28;--muted:#c3cedb;--line:#7d8fa3;--ok:#6ce9a6;--warn:#fec84b;--err:#fda29b}
+body{background:var(--bg);background-image:none;color:var(--ink)}
+header{background:var(--bg);color:var(--ink)}
+.card,.panel,.stage-body,.kpi,.term,.shelf-card,.shot,.flashcard,.tray,#dashboard .card{background:var(--card);color:var(--ink)}
+.shelf-card{padding-right:88px}
+.stage-body{background-image:none}
+.btn,.chip,.stage-chip,.stage-tag,select,input[type=search],input[type=number]{min-height:48px}
+.btn{background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);background-image:none}
+.chip{min-height:48px;background:var(--surface)!important;color:var(--ink)!important}
+.term:nth-child(3n),.term:nth-child(4n),.token:nth-child(even){background:var(--surface)}
+.token{background:var(--card);color:var(--ink)}
+.heat{background:color-mix(in srgb,var(--accent) calc(var(--v,0)*0.35%),var(--surface));color:var(--ink)}
+.filmstrip{background:var(--surface)}
+.shot.on{transform:none;outline:3px solid var(--accent);outline-offset:-3px}
+#dashboard .span4,#dashboard .span8{transform:none}
+.navlinks a,footer a{display:inline-flex;align-items:center;min-height:48px;padding:6px 8px}
+.controls{align-items:center}.controls label{display:inline-flex;align-items:center;min-height:48px}
+.navlinks a{color:var(--muted)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.muted,.term small,th,.shelf-add,.shot-no{color:var(--muted)}
+.v2-banner,.eyebrow{color:var(--muted)!important;text-shadow:none}
+.brand b,.badge,.shelf-badge,.heroart .score{background:var(--accent);color:var(--accent-ink)}
+.heroart{background:linear-gradient(140deg,var(--surface),var(--card))}
+.mt12{margin-top:12px}.mt14{margin-top:14px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.table-scroll{overflow-x:auto}
+section[id],main[id]{scroll-margin-top:170px}
+.bar-row{grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px}
+@media(max-width:900px){.bar-row{grid-template-columns:minmax(0,110px) minmax(0,1fr) 54px}}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.card,.kpi,.term,.field,.stage-body,.shelf-card,.shot{min-width:0;overflow-wrap:break-word}
+table{min-width:min(560px,100%)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+

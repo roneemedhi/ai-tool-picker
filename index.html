@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Tool Picker, Pick the right AI tool for the job, budget and privacy</title>
@@ -7,10 +7,10 @@
 <meta property="og:title" content="AI Tool Picker"><meta property="og:description" content="Pick the right AI tool for the job, budget and privacy">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aitoolpicker.productbyronee.me/">
 <meta property="og:image" content="https://aitoolpicker.productbyronee.me/og.svg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#F1E9FF"><link rel="stylesheet" href="src/styles.css"><link rel="stylesheet" href="src/archetype.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#F1E9FF"><script src="theme.js"></script><link rel="stylesheet" href="src/styles.css"><link rel="stylesheet" href="src/archetype.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
-<body class="arch-marketplace" v2-ai-tool-picker">
+<body class="arch-marketplace v2-ai-tool-picker">
 <a class="skip-link" href="#dashboard">Skip to dashboard</a>
 <div id="offline-banner" class="offline-banner" role="status" hidden>You are offline. The dashboard keeps working with your on-device data.</div>
 <div id="app-error" class="app-error" role="alert" hidden></div>
@@ -22,7 +22,7 @@
 <div class="controls">
 <label class="muted" for="lang">Language</label>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option></select>
-<button class="btn" id="theme" type="button">Dark / light</button>
+<button class="btn theme-toggle" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
 <span class="badge" id="admin-badge" hidden>Admin</span>
 </div></div></header>
 <main class="wrap">
@@ -31,20 +31,20 @@
 <section id="dashboard" class="grid" aria-label="Dashboard">
 <div class="card span4"><h2>Your inputs</h2><div id="fields"></div>
 <div class="actions"><button class="btn" id="sample" type="button" data-i18n="sample">Load sample</button><button class="btn" id="reset" type="button" data-i18n="reset">Reset</button></div>
-<p class="muted">State saves on this device only. No data leaves your browser.</p></div>
+<p class="muted">State saves on this device only. No data leaves your browser. Budget is limited to 0 to 500 USD a month, team size to 1 to 100 and priorities to 0 to 100 in this planner, anything outside is limited to that range and explained below.</p><p class="muted" id="clamp-note" aria-live="polite"></p></div>
 <div class="card span8"><h2>Results</h2><div class="kpis" id="kpis"></div>
-<h3 style="margin-top:20px">Score breakdown, units 0 to 100</h3><div id="chart"></div>
-<h3 style="margin-top:20px" data-i18n="recs">Recommendations</h3><ul id="recs"></ul>
+<h3 class="mt20">Score breakdown, units 0 to 100</h3><div id="chart"></div>
+<h3 class="mt20" data-i18n="recs">Recommendations</h3><ul id="recs"></ul>
 <div class="actions"><button class="btn primary" id="export" type="button" data-i18n="export">Export report</button><button class="btn" id="copy" type="button">Copy summary</button>
 <a class="btn" href="https://productbyronee.me" rel="noopener">Premium help, enquiry only</a></div></div>
-<div class="card span12"><h2>Detail table</h2><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card span12"><h2>Detail table</h2><div class="table-scroll"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </section>
 <section class="hero">
 <div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
 <h1>Pick the right AI tool for the job, budget and privacy</h1><p class="lede">Hundreds of AI tools, every category claims a winner. Shortlist by job, budget, privacy and workflow fit, export the decision.</p>
 <p class="muted">For Operators, creators and teams. Inputs: Job to do, Monthly budget USD, Privacy strictness, Team size, Speed priority, Quality priority.</p>
 <div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
-<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
+<div id="chips" aria-label="Contextual AI concepts" class="mt14"></div></div>
 <div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
 </section>
 <section id="about" class="grid"><div class="card span6"><h2>Who it helps</h2><p>Operators, creators and teams. Hundreds of AI tools, every category claims a winner.</p><p class="muted">Competitors and alternatives: AI tool directories, review sites. Gap this fills: Decision by job, budget and privacy, with export.</p></div>
@@ -59,7 +59,7 @@
 </section>
 </main>
 <dialog id="concept" aria-label="Concept detail"><div id="concept-body"></div>
-<form method="dialog"><button class="btn primary" style="margin-top:16px">Close</button></form></dialog>
+<form method="dialog"><button class="btn primary mt16">Close</button></form></dialog>
 <footer><div class="wrap">© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></div></footer>
 <script type="module" src="src/app.js"></script>
 <script type="module" src="src/archetype.js"></script>
